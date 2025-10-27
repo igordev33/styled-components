@@ -1,6 +1,8 @@
+import { use, useState } from 'react';
 import styled from 'styled-components';
 
 function ProductCard ({nome, preco, image}) {
+    const [adicionadoAoCarrinho, setAdcionadoAoCarrinho] = useState(false);
 
     const Card = styled.div`
         width: 250px;
@@ -26,22 +28,26 @@ function ProductCard ({nome, preco, image}) {
     const Button = styled.button`
         width: 100%;
         border-radius: 0px 0px 10px 10px;
-        background-color: #5cbf22ff;
+        background-color: ${(!adicionadoAoCarrinho) ? '#5cbf22ff' : 'gray'};
         text-align: center;
         border: none;
         padding: 5px;
 
         &:hover {
-            background-color: #72EB2D;
+            background-color: ${(!adicionadoAoCarrinho) ? '#72EB2D' : 'gray'};
         }
     `;
+
+    const adicionarAoCarrinho = () => {
+        (!adicionadoAoCarrinho) ? setAdcionadoAoCarrinho(true) : setAdcionadoAoCarrinho(false);
+    }
 
     return (
         <Card>
             <Image src={image} alt="Imagem do produto"/>
             <Nome>{nome}</Nome>
             <Preco>Preço: {preco}</Preco>
-            <Button>Adicionar ao carrinho</Button>
+            <Button onClick={adicionarAoCarrinho}>Adicionar ao carrinho</Button>
         </Card>
     )
 };
